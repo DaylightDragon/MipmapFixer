@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "org.daylight.mipmapfixer.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "SpriteContentsResizeMixin",
+    "SpriteLoaderPowerOfTwoMixin"
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

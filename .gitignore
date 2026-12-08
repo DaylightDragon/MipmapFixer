@@ -1,0 +1,11 @@
+.idea
+.gradle
+build
+common/build
+neoforge/build
+fabric/build
+neoforge/run
+fabric/run
+forge/run
+forge/build
+.architectury-transformer
