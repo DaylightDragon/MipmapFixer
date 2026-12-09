@@ -5,12 +5,10 @@ package org.daylight.mipmapfixer;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 
-import static example.org.MipmapFixerCommon.*;
+import static org.daylight.mipmapfixer.MipmapFixerCommon.*;
 
 @Mod(MipmapFixerCommon.MOD_ID)
 public class MipmapFixerNeoForge {
-    public MipmapFixerNeoForge(IEventBus modEventBus, ModContainer modContainer) {
-
-    }
+    public MipmapFixerNeoForge(IEventBus modEventBus, ModContainer modContainer) {}
 }
 *///?}

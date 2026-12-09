@@ -76,7 +76,13 @@ tasks {
             register("id", sc.properties["mod.id"])
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
-            register("minecraft", sc.properties["mod.mc_compat"])
+//            register("minecraft", sc.properties["mod.mc_compat"])
+            val mcCompat = sc.properties.getOrNull("mod.mc_compat") ?: when {
+                sc.current.parsed >= "26.1" -> "[26.1,27)"
+                sc.current.parsed >= "1.21" -> "[1.21,1.22)"
+                else -> "[${sc.current.version}]"
+            }
+            register("minecraft", mcCompat)
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }

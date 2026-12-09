@@ -3,11 +3,11 @@ package org.daylight.mipmapfixer.mixin;
 import org.daylight.mipmapfixer.mixininterfaces.IResizer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -17,18 +17,18 @@ import java.util.concurrent.Executor;
 
 @Mixin(SpriteLoader.class)
 public abstract class SpriteLoaderPowerOfTwoMixin {
-    @Shadow
     @Final
-    private Identifier location;
+    @Shadow
+    private net.minecraft.resources.Identifier location;
 
     @Inject(method = "stitch", at = @At("HEAD"))
-    private void mipmapfixer$upscaleOnlyMipLimiters(
+    private void mipmapfixer$rescueMipmapLevel(
             List<SpriteContents> sprites,
             int maxMipmapLevels,
             Executor executor,
             CallbackInfoReturnable<?> cir
     ) {
-        if (maxMipmapLevels <= 0) {
+        if (maxMipmapLevels <= 0 || sprites.isEmpty()) {
             return;
         }
 
@@ -37,39 +37,35 @@ public abstract class SpriteLoaderPowerOfTwoMixin {
             return;
         }
 
-        int targetMinSize = 1 << maxMipmapLevels;
-
-        // 1. Находим минимальный размер и lowestOneBit среди спрайтов, которые уже укладываются в targetMinSize
-        int minTexel = Integer.MAX_VALUE;
-        int lowestBit = targetMinSize;
+        int desiredBit = 1 << maxMipmapLevels;
+        int minSide = Integer.MAX_VALUE;
+        int minBit = desiredBit;
 
         for (SpriteContents sprite : sprites) {
+            if (mipmapfixer$isUiSprite(sprite)) {
+                continue;
+            }
             int w = sprite.width();
             int h = sprite.height();
-            int bit = Math.min(Integer.lowestOneBit(w), Integer.lowestOneBit(h));
-            int side = Math.min(w, h);
-
-            if (bit >= targetMinSize && side >= targetMinSize) {
-                minTexel = Math.min(minTexel, side);
-                lowestBit = Math.min(lowestBit, bit);
-            }
+            minSide = Math.min(minSide, Math.min(w, h));
+            minBit = Math.min(minBit, Math.min(Integer.lowestOneBit(w), Integer.lowestOneBit(h)));
         }
 
-        // Если даже «хороших» спрайтов нет или их минимум ниже targetMinSize — тянуть всё до targetMinSize бессмысленно
-        int baselineMip = (minTexel == Integer.MAX_VALUE)
-                ? 0
-                : Math.min(maxMipmapLevels, Mth.log2(Math.min(minTexel, lowestBit)));
-
-        if (baselineMip <= 0) {
+        if (minSide == Integer.MAX_VALUE) {
             return;
         }
 
-        int requiredBit = 1 << baselineMip;
+        // Какой mipLevel ванила реально даст, если ничего не менять
+        int naturalMip = Math.min(maxMipmapLevels, Mth.log2(Math.min(minSide, minBit)));
 
-        // 2. Растягиваем только тех, кто тянет mipLevel ниже baselineMip
+        // Если ваниль и так даёт maxMipmapLevels — ничего не трогаем вообще
+        if (naturalMip >= maxMipmapLevels) {
+            return;
+        }
+
+        // Растягиваем спрайты, у которых степень двойки меньше desiredBit (например 1x24, 15x15, 12x12)
         for (SpriteContents sprite : sprites) {
-            String path = sprite.name().getPath();
-            if (path.startsWith("gui/") || path.startsWith("hud/")) {
+            if (mipmapfixer$isUiSprite(sprite)) {
                 continue;
             }
 
@@ -77,13 +73,24 @@ public abstract class SpriteLoaderPowerOfTwoMixin {
             int h = sprite.height();
             int bit = Math.min(Integer.lowestOneBit(w), Integer.lowestOneBit(h));
 
-            if (bit < requiredBit) {
-                int targetW = Math.max(Mth.smallestEncompassingPowerOfTwo(w), requiredBit);
-                int targetH = Math.max(Mth.smallestEncompassingPowerOfTwo(h), requiredBit);
+            if (bit < desiredBit) {
+                int targetW = Mth.smallestEncompassingPowerOfTwo(w);
+                int targetH = Mth.smallestEncompassingPowerOfTwo(h);
+
+                // Защита от вырожденных сторон (например 1 -> 2, чтобы не оставалось 1px)
+                if (targetW < 2) targetW = 2;
+                if (targetH < 2) targetH = 2;
+
                 if (targetW != w || targetH != h) {
                     ((IResizer) sprite).mipmapfixer$resizeToPowerOfTwo(targetW, targetH);
                 }
             }
         }
+    }
+
+    @Unique
+    private static boolean mipmapfixer$isUiSprite(SpriteContents sprite) {
+        String path = sprite.name().getPath();
+        return path.startsWith("gui/") || path.startsWith("hud/");
     }
 }
