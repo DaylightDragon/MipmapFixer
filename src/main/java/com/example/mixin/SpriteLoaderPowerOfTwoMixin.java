@@ -3,7 +3,7 @@ package com.example.mixin;
 import com.example.mixininterfaces.IResizer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,7 +19,7 @@ import java.util.concurrent.Executor;
 public abstract class SpriteLoaderPowerOfTwoMixin {
     @Shadow
     @Final
-    private ResourceLocation location;
+    private Identifier location;
 
     @Inject(method = "stitch", at = @At("HEAD"))
     private void mipmapfixer$upscaleOnlyMipLimiters(
