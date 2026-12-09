@@ -1,4 +1,4 @@
-license = "CC0-1.0"
+license = "MIT"
 
 modLoader="javafml"
 loaderVersion="[1,)"
@@ -7,12 +7,12 @@ loaderVersion="[1,)"
 modId = "${id}"
 displayName = "${name}"
 version = "${version}"
-authors = "Me!"
-description = "This is an example description! Tell everyone what your mod is about!"
+authors = "DaylightDragon"
+description = "A mod that stretches bad textures to powers of 2 so that mipmaps keep working"
 
 logoFile = "assets/template/icon.png"
 #displayURL = "..."
-#issueTrackerUrl = "..."
+issueTrackerUrl = "https://github.com/DaylightDragon/MipmapFixer/issues"
 
 [[mixins]]
 config = "template.mixins.json"

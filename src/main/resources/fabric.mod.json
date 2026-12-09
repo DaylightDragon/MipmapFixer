@@ -3,20 +3,20 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "A mod that stretches bad textures to powers of 2 so that mipmaps keep working",
   "authors": [
-    "Me!"
+    "DaylightDragon"
   ],
   "contact": {
     "homepage": "https://stonecutter.kikugie.dev/",
     "sources": "https://codeberg.org/stonecutter/template-fabric"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/template/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.example.TemplateModFabric"
+      "com.example.MipmapFixerFabric"
     ]
   },
   "mixins": [
@@ -24,7 +24,7 @@
   ],
   "accessWidener": "template.ct",
   "depends": {
-    "fabricloader": ">=${loader}",
+    "fabricloader": "*",
     "minecraft": "${minecraft}"
   }
 }
