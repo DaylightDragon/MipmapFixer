@@ -38,10 +38,15 @@ stonecutter {
         }
 
         // See https://stonecutter.kikugie.dev/wiki/start/#choosing-minecraft-versions
-        match("1.21.1", "fabric", "neoforge")
-        match("1.21.11", "fabric", "neoforge")
-        match("26.2", "fabric", "neoforge")
-        match("26.3", "fabric", "neoforge")
+        val mc121Patches = listOf("1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11")
+        for (v in mc121Patches) {
+            match(v, "fabric", "neoforge")
+        }
+
+        val mc26Patches = listOf("26.1.2", "26.2", "26.3")
+        for (v in mc26Patches) {
+            match(v, "fabric", "neoforge")
+        }
         vcsVersion = "26.3-fabric"
     }
 }
