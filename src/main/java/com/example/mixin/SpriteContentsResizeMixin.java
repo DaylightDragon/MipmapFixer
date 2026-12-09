@@ -21,25 +21,69 @@ public abstract class SpriteContentsResizeMixin implements IResizer {
 
     @Unique
     @Override
-    public void mod$resizeToPowerOfTwo(int newWidth, int newHeight) {
-        if (this.width == newWidth && this.height == newHeight) {
+    public void mipmapfixer$resizeToPowerOfTwo(int targetFrameW, int targetFrameH) {
+        int oldFrameW = this.width;
+        int oldFrameH = this.height;
+        if (oldFrameW == targetFrameW && oldFrameH == targetFrameH) {
             return;
         }
 
         NativeImage oldImage = this.originalImage;
-        NativeImage resized = new NativeImage(oldImage.format(), newWidth, newHeight, false);
+        if (oldImage.format() != NativeImage.Format.RGBA) {
+            return;
+        }
 
-        // Растягиваем исходное изображение на новый размер.
-        // Проверь точное имя/параметры метода масштабирования в твоём NativeImage
-        // (например, resizeSubRectTo или аналог в Blaze3D).
-        oldImage.resizeSubRectTo(0, 0, oldImage.getWidth(), oldImage.getHeight(), resized);
+        int cols = Math.max(1, oldImage.getWidth() / oldFrameW);
+        int rows = Math.max(1, oldImage.getHeight() / oldFrameH);
 
-        this.width = newWidth;
-        this.height = newHeight;
-        this.originalImage = resized;
+        NativeImage newImage = new NativeImage(
+                oldImage.format(),
+                targetFrameW * cols,
+                targetFrameH * rows,
+                false
+        );
+
+        for (int cy = 0; cy < rows; cy++) {
+            for (int cx = 0; cx < cols; cx++) {
+                int srcX = cx * oldFrameW;
+                int srcY = cy * oldFrameH;
+                int dstX = cx * targetFrameW;
+                int dstY = cy * targetFrameH;
+
+                this.mipmapfixer$copyResizedRect(
+                        oldImage, srcX, srcY, oldFrameW, oldFrameH,
+                        newImage, dstX, dstY, targetFrameW, targetFrameH
+                );
+            }
+        }
+
+        this.width = targetFrameW;
+        this.height = targetFrameH;
+        this.originalImage = newImage;
         this.byMipLevel = new NativeImage[]{this.originalImage};
 
-        // Закрываем старый буфер, чтобы не текла нативная память при F3+T
         oldImage.close();
+    }
+
+    @Unique
+    private void mipmapfixer$copyResizedRect(
+            NativeImage src, int srcX, int srcY, int srcW, int srcH,
+            NativeImage dst, int dstX, int dstY, int dstW, int dstH
+    ) {
+        if (srcW == dstW && srcH == dstH) {
+            src.copyRect(dst, srcX, srcY, dstX, dstY, srcW, srcH, false, false);
+            return;
+        }
+
+        NativeImage srcFrame = new NativeImage(src.format(), srcW, srcH, false);
+        NativeImage dstFrame = new NativeImage(dst.format(), dstW, dstH, false);
+        try {
+            src.copyRect(srcFrame, srcX, srcY, 0, 0, srcW, srcH, false, false);
+            srcFrame.resizeSubRectTo(0, 0, srcW, srcH, dstFrame);
+            dstFrame.copyRect(dst, 0, 0, dstX, dstY, dstW, dstH, false, false);
+        } finally {
+            dstFrame.close();
+            srcFrame.close();
+        }
     }
 }
