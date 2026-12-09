@@ -16,7 +16,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.example.MipmapFixerFabric"
+      "org.daylight.mipmapfixer.MipmapFixerFabric"
     ]
   },
   "mixins": [

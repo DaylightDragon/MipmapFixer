@@ -1,4 +1,4 @@
-package com.example;
+package org.daylight.mipmapfixer;
 
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;

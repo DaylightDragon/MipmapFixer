@@ -1,6 +1,6 @@
-package com.example.mixin;
+package org.daylight.mipmapfixer.mixin;
 
-import com.example.mixininterfaces.IResizer;
+import org.daylight.mipmapfixer.mixininterfaces.IResizer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.resources.Identifier;

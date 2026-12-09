@@ -1,4 +1,4 @@
-package com.example.mixin;
+package org.daylight.mipmapfixer.mixin;
 
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.spongepowered.asm.mixin.Mixin;

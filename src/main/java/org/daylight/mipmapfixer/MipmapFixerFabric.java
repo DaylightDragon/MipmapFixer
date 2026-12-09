@@ -1,9 +1,7 @@
-package com.example;
+package org.daylight.mipmapfixer;
 
 //? if fabric {
 import net.fabricmc.api.ModInitializer;
-
-import static com.example.MipmapFixerCommon.*;
 
 public class MipmapFixerFabric implements ModInitializer {
     @Override

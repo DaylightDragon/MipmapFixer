@@ -1,6 +1,6 @@
-package com.example.mixin;
+package org.daylight.mipmapfixer.mixin;
 
-import com.example.mixininterfaces.IResizer;
+import org.daylight.mipmapfixer.mixininterfaces.IResizer;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.spongepowered.asm.mixin.*;
