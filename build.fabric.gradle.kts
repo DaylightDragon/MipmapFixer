@@ -30,6 +30,7 @@ repositories {
     }
     strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
+    maven("https://maven.terraformersmc.com/releases/") { name = "Terraformers" }
 }
 
 dependencies {
@@ -48,6 +49,11 @@ dependencies {
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
     fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0", "fabric-registry-sync-v0")
+
+    sc.properties.getOrNull("deps.modmenu")?.let { modMenuVersion ->
+        modCompileOnly("com.terraformersmc:modmenu:$modMenuVersion")
+         modLocalRuntime("com.terraformersmc:modmenu:$modMenuVersion")
+    }
 }
 
 loom {
@@ -94,8 +100,8 @@ tasks {
 //            register("minecraft", sc.properties["mod.mc_compat"])
             val mcCompat = sc.properties.getOrNull("mod.mc_compat") ?: when {
                 sc.current.parsed >= "26.1" -> ">=26.1- <27-"
-                else -> ">=1.21- <1.22-" // sc.current.parsed >= "1.21"
-//                else -> sc.current.version
+                sc.current.parsed >= "1.21" -> ">=1.21- <1.22-"
+                else -> sc.current.version
             }
             register("minecraft", mcCompat)
             register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)

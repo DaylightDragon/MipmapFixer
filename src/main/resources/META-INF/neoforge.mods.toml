@@ -10,7 +10,7 @@ version = "${version}"
 authors = "DaylightDragon"
 description = "A mod that stretches bad textures to powers of 2 so that mipmaps keep working"
 
-logoFile = "assets/template/icon.png"
+${iconEntries}
 #displayURL = "..."
 issueTrackerUrl = "https://github.com/DaylightDragon/MipmapFixer/issues"
 

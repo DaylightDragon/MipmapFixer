@@ -1,4 +1,4 @@
-stonecutter active "26.3-fabric"
+stonecutter active "26.3-neoforge"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

@@ -16,6 +16,9 @@
   "entrypoints": {
     "main": [
       "org.daylight.mipmapfixer.MipmapFixerFabric"
+    ],
+    "modmenu": [
+      "org.daylight.mipmapfixer.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [

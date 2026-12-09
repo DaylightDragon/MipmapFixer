@@ -36,7 +36,7 @@ neoForge {
     version = sc.properties["deps.neo_loader"]
 
     mods {
-        register("template") {
+        register("mipmapfixer") {
             sourceSet(sourceSets.main.get())
         }
     }
@@ -76,6 +76,7 @@ tasks {
             register("id", sc.properties["mod.id"])
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
+
 //            register("minecraft", sc.properties["mod.mc_compat"])
             val mcCompat = sc.properties.getOrNull("mod.mc_compat") ?: when {
                 sc.current.parsed >= "26.1" -> "[26.1,27)"
@@ -83,6 +84,18 @@ tasks {
                 else -> "[${sc.current.version}]"
             }
             register("minecraft", mcCompat)
+
+            val iconEntries = if (sc.current.parsed >= "26.2") {
+                """
+    bannerFile = "assets/mipmapfixer/icon.png"
+    iconFile = "assets/mipmapfixer/icon.png"
+    """.trimIndent()
+            } else {
+                """
+    logoFile = "assets/mipmapfixer/icon.png"
+    """.trimIndent()
+            }
+            register("iconEntries", iconEntries)
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }

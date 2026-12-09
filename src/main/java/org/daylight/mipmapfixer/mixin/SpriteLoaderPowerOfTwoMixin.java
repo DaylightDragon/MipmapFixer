@@ -1,5 +1,6 @@
 package org.daylight.mipmapfixer.mixin;
 
+import org.daylight.mipmapfixer.data.MipmapConfigStorage;
 import org.daylight.mipmapfixer.mixininterfaces.IResizer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
@@ -28,7 +29,7 @@ public abstract class SpriteLoaderPowerOfTwoMixin {
             Executor executor,
             CallbackInfoReturnable<?> cir
     ) {
-        if (maxMipmapLevels <= 0 || sprites.isEmpty()) {
+        if (maxMipmapLevels <= 0 || sprites.isEmpty() || !MipmapConfigStorage.isFixActive()) {
             return;
         }
 
