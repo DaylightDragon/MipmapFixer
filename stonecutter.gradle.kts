@@ -1,4 +1,4 @@
-stonecutter active "1.20.6-forge"
+stonecutter active "1.20.1-fabric"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

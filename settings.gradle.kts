@@ -51,7 +51,7 @@ stonecutter {
 
         val mc120Patches = listOf("1.20.1", "1.20.2", "1.20.4", "1.20.6")
         for (v in mc120Patches) {
-            match(v, "fabric", "forge")
+            match(v, "fabric")
         }
 
         vcsVersion = "26.3-fabric"
