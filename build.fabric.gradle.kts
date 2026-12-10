@@ -107,9 +107,12 @@ tasks {
             register("version", sc.properties["mod.version"])
 //            register("minecraft", sc.properties["mod.mc_compat"])
             val mcCompat = sc.properties.getOrNull("mod.mc_compat") ?: when {
-                sc.current.parsed >= "26.1" -> ">=26.1- <27-"
-                sc.current.parsed >= "1.21" -> ">=1.21- <1.22-"
-                else -> sc.current.version
+                sc.current.parsed >= "26.1.2" -> ">=26.1- <27-"
+                sc.current.parsed >= "1.21.11" -> ">=1.21.11- <26.1.2-"
+                sc.current.parsed >= "1.21.9" -> ">=1.21.9- <1.21.11-"
+                sc.current.parsed >= "1.21.6" -> ">=1.21.6- <1.21.9-"
+                sc.current.parsed >= "1.20.2" -> ">=1.20.2- <1.21.6-"
+                else -> ">=1.20- <1.20.2-"
             }
             register("minecraft", mcCompat)
             register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)
