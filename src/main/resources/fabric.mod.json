@@ -11,7 +11,7 @@
     "sources": "https://github.com/DaylightDragon/MipmapFixer"
   },
   "license": "MIT",
-  "icon": "assets/template/icon.png",
+  "icon": "assets/mipmapfixer/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

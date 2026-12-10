@@ -20,7 +20,7 @@ import java.util.concurrent.Executor;
 public abstract class SpriteLoaderPowerOfTwoMixin {
     @Final
     @Shadow
-    private net.minecraft.resources.ResourceLocation location;
+    private net.minecraft.resources.Identifier location;
 
     @Inject(method = "stitch", at = @At("HEAD"))
     private void mipmapfixer$rescueMipmapLevel(
