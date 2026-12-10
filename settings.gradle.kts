@@ -4,6 +4,7 @@ pluginManagement {
         gradlePluginPortal()
         maven("https://maven.fabricmc.net/") { name = "FabricMC" }
         maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
+        maven("https://maven.minecraftforge.net/") { name = "MinecraftForge" }
         maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
         maven("https://maven.kikugie.dev/snapshots") { name = "KikuGie Snapshots" }
     }
@@ -47,6 +48,12 @@ stonecutter {
         for (v in mc26Patches) {
             match(v, "fabric", "neoforge")
         }
+
+        val mc120Patches = listOf("1.20.1", "1.20.2", "1.20.4", "1.20.6")
+        for (v in mc120Patches) {
+            match(v, "fabric", "forge")
+        }
+
         vcsVersion = "26.3-fabric"
     }
 }

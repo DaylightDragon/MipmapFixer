@@ -1,4 +1,4 @@
-stonecutter active "26.3-neoforge"
+stonecutter active "1.20.6-forge"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

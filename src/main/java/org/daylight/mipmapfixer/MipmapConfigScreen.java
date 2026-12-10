@@ -1,14 +1,16 @@
 package org.daylight.mipmapfixer;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.1
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? else
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.daylight.mipmapfixer.data.MipmapConfigStorage;
-import org.jspecify.annotations.NonNull;
 
 public class MipmapConfigScreen extends Screen {
     private static final int ROW_WIDTH = 310;
@@ -34,11 +36,19 @@ public class MipmapConfigScreen extends Screen {
         int widgetX = leftX + LABEL_WIDTH + GAP;
         int rowY = 48;
 
-        CycleButton<Boolean> fixActiveButton = CycleButton.booleanBuilder(
+        CycleButton<Boolean> fixActiveButton = CycleButton
+                //? if >= 1.21.11 {
+                /*.booleanBuilder(
                         Component.translatable("options.on"),
                         Component.translatable("options.off"),
                         this.fixActive
                 )
+                *///? else {
+                .booleanBuilder(
+                        Component.translatable("options.on"),
+                        Component.translatable("options.off"))
+                .withInitialValue(this.fixActive)
+                //?}
                 .displayOnlyValue()
                 .create(
                         widgetX,
@@ -58,20 +68,29 @@ public class MipmapConfigScreen extends Screen {
         );
     }
 
+    // no NonNull because it sometimes breaks as a dependency
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //? if >= 26.1
+    //public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //? else
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         //? if <1.21.6 {
-        /*this.extractBackground(graphics, mouseX, mouseY, partialTick);
-        *///? }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        this.renderBackground(graphics, mouseX, mouseY, partialTick);
+        //? }
+
+        //? if >= 26.1
+        //super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //? else
+        super.render(graphics, mouseX, mouseY, partialTick);
 
         int leftX = (this.width - ROW_WIDTH) / 2;
         int textX = leftX + 4;
         int textY = 48 + (WIDGET_HEIGHT - this.font.lineHeight) / 2;
 
-        //? if >=1.21.11 {
-        graphics.text(
+        graphics.
+            /*? if >=26.1 *//*text*//*? else */drawString
+        (
                 this.font,
                 Component.translatable("mipmapfixer.configuration.fixActive"),
                 textX,
@@ -79,18 +98,9 @@ public class MipmapConfigScreen extends Screen {
                 0xFFFFFFFF,
                 false
         );
-        graphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
-        //? } else {
-        /*graphics.text(
-                this.font,
-                Component.translatable("mipmapfixer.configuration.fixActive"),
-                textX,
-                textY,
-                0xFFFFFF,
-                false
-        );
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, 16, 0xFFFFFF);
-        *///? }
+        graphics.
+            /*? if >=26.1 *//*centeredText*//*? else */drawCenteredString
+                (this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
     }
 
     @Override
@@ -102,7 +112,9 @@ public class MipmapConfigScreen extends Screen {
         }
 
         if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(this.parent);
+            this.minecraft.
+                    /*? if >=1.21.9 *//*setScreenAndShow*//*? else */setScreen
+                    (this.parent);
         } else {
             super.onClose();
         }

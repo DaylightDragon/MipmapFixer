@@ -31,6 +31,7 @@ repositories {
     strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     maven("https://maven.terraformersmc.com/releases/") { name = "Terraformers" }
+    maven("https://maven.nucleoid.xyz/") { name = "Nucleoid" }
 }
 
 dependencies {
@@ -53,6 +54,12 @@ dependencies {
     sc.properties.getOrNull("deps.modmenu")?.let { modMenuVersion ->
         modCompileOnly("com.terraformersmc:modmenu:$modMenuVersion")
          modLocalRuntime("com.terraformersmc:modmenu:$modMenuVersion")
+
+        if(sc.current.parsed <= "1.21") {
+            modCompileOnly("com.terraformersmc:modmenu:$modMenuVersion") {
+                exclude(group = "eu.pb4", module = "placeholder-api")
+            }
+        }
     }
 }
 
